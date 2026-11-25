@@ -1,0 +1,17 @@
+.git
+.github
+terraform
+vendor
+node_modules
+
+.env
+.env.*
+!.env.example
+
+config/autoload/local.php
+
+docker-compose.yml
+docker-compose.prod.yml
+
+*.log
+.DS_Store
