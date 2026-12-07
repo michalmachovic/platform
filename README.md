@@ -230,3 +230,16 @@ $ composer cs-fix
 # Run PHPUnit tests:
 $ composer test
 ```
+
+## GitHub Actions deployment
+
+Pushes to `master` build and publish the production image, run Doctrine migrations
+as a one-off ECS task, and deploy the web service only if migrations succeed.
+The migration task reuses the service task definition, including its database
+secret and network configuration.
+
+Apply the Terraform configuration, then add the `github_actions_role_arn` output
+as the repository Actions secret `AWS_ROLE_ARN`. The workflow uses GitHub OIDC;
+no long-lived AWS access keys are required. The role trust policy is restricted
+to this repository's `master` branch. It can also be started manually from the
+Actions tab by selecting the `master` branch.
